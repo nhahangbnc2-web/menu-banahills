@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ba Na Hills • Thực đơn</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#37261e,#14110f 75%);color:#fff4de;font:16px system-ui;height:100vh;height:100dvh;display:grid;grid-template-rows:auto 1fr auto;overflow:hidden}
+header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:8px}header,footer{width:min(100%,850px);margin:auto;padding:12px 15px}header{padding-top:max(14px,env(safe-area-inset-top))}footer{padding-bottom:max(14px,env(safe-area-inset-bottom))}
+b{font:bold 22px Georgia;letter-spacing:1px}button,a,select{font:inherit;color:inherit;background:#2e2621;border:1px solid #564536;border-radius:24px;padding:10px 14px;text-decoration:none;min-height:44px;cursor:pointer}button:disabled{opacity:.35}a{font-size:14px;display:grid;place-items:center}main{min-height:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;container-type:size}
+#frame{width:min(100cqw,100cqh - 70px,880px);aspect-ratio:1;overflow:hidden;touch-action:none;box-shadow:0 10px 36px #0007;perspective:1300px;position:relative}
+img{width:100%;height:100%;display:block;object-fit:contain;user-select:none;-webkit-user-drag:none}
+p{text-align:center;font-size:14px;line-height:1.6;margin:0;color:#e4d2b8}small{font-size:13px;color:#c5b19c}
+select{max-width:49vw;font-size:14px}#next,#prev{font-size:25px;line-height:20px;width:46px}#next{background:#f6bd78;color:#28180b}#err{position:absolute;inset:35% 5% auto;text-align:center;background:#241b16;padding:16px;border-radius:14px}output{font-variant-numeric:tabular-nums;font-size:14px;white-space:nowrap}
+@media(max-height:500px){p{display:none}header,footer{padding:4px 12px}#frame{width:min(100cqh,100cqw)}}
+
+[hidden]{display:none!important}
+#home{position:fixed;inset:0;overflow:auto;padding:clamp(24px,6vw,75px) 5%;background:radial-gradient(ellipse at top,#413027,#161310 80%);z-index:2}
+section{max-width:1040px;margin:auto}h1{font:normal clamp(30px,5vw,54px) Georgia;margin:12px 0 22px}small.brand{letter-spacing:3px;color:#edc288}
+input{font:inherit;color:white;background:#ffffff0d;border:1px solid #ffffff38;border-radius:12px;padding:14px;width:100%;margin-bottom:22px}input::placeholder{color:#dfd4c6}
+#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.tile{display:flex;align-items:flex-start;justify-content:flex-end;flex-direction:column;text-align:left;gap:9px;min-height:200px;padding:22px;border-radius:16px;border:1px solid #ffffff25;background:linear-gradient(150deg,var(--tone),#171613);position:relative;overflow:hidden}
+.tile strong{font:normal 26px Georgia}.tile span{font:14px system-ui;color:#f3d1a4}.tile em{font:italic 54px Georgia;color:#ffffff32;margin-bottom:auto}.tile[href]:hover{border-color:#ffcb8a}.tile:focus-visible{outline:3px solid white}
+@media(max-width:600px){#cards{grid-template-columns:repeat(2,1fr);gap:10px}.tile{min-height:166px;padding:14px}.tile strong{font-size:21px}.tile em{font-size:36px}header b{font-size:17px}}
+#pdf{width:100%;height:100%;border:0}#frame.doc{width:min(96vw,900px);height:100%;aspect-ratio:auto}#title{text-align:center;font-size:17px}.tile{background-size:cover;background-position:center}.tile strong{text-shadow:0 1px 5px #000}.tile em{visibility:hidden}.tile:not([href]) em{visibility:visible}#home section:before{content:"Bản xem thử nội bộ";display:block;margin-bottom:16px;color:#ebc290}.tile{background-color:var(--tone)} .tile strong{text-shadow:0 1px 5px #000,0 1px 12px #0008} #frame{touch-action:none} #frame.doc{touch-action:auto}#frame{width:min(100cqw,calc((100cqh - 65px)*var(--ratio,1)),1480px);aspect-ratio:var(--ratio,1);flex:none}#home section:before{content:""}@media(max-height:500px){#frame{width:min(100cqw,calc(100cqh * var(--ratio,1)))}}.tile{background-size:cover;background-position:center}#page{background:#201914} @media(max-width:500px){header,footer{padding-inline:9px;gap:4px}#title{font-size:15px}select{max-width:40vw}}#page{will-change:transform} .tile{content-visibility:auto;contain-intrinsic-size:200px} button,a{touch-action:manipulation} @media(max-width:600px){.tile{contain-intrinsic-size:166px}} #home section:before{display:none}#page:not([src]){visibility:hidden} .tile{background-color:#292d37} #frame:has(#page:not([src])):after{content:"Đang tải…";position:absolute;inset:45% 0;text-align:center;pointer-events:none}#err{z-index:2}:root{--ink:#292d37;--gold:#e6c590;--paper:#f6f0e5}
+body,main,header,footer{background:var(--ink);color:var(--paper)}
+#home{background:var(--paper);color:var(--ink);padding:0;scrollbar-gutter:stable;scroll-behavior:smooth}
+#home section:before,.tile em{display:none}
+section,.lead{width:min(1120px,91%);margin:auto;max-width:none}
+.hero{background:var(--ink);color:var(--paper)}
+.lead{display:grid;grid-template-columns:45% 55%;align-items:center}
+.intro{padding:44px 14px 44px 0}
+.brand{font:600 13px system-ui;letter-spacing:3px;color:var(--gold)}
+h1{font:normal clamp(38px,5vw,68px)/1.08 Georgia,serif;letter-spacing:-1.5px;margin:24px 0}
+h1 i{color:var(--gold);font-weight:400}
+.hero img{width:100%;height:clamp(315px,29vw,390px);object-fit:cover;border-radius:0 0 0 78px}
+#jump{background:var(--gold);color:#252832;font-weight:600;border:0;border-radius:8px;padding:12px 22px}
+section{padding:36px 0 72px}
+.tools,.tabs,.line,.foot{display:flex;align-items:center;justify-content:space-between;gap:12px}
+h2{font:normal clamp(29px,3.2vw,42px) Georgia;margin:0}
+#query{background:white;border:1px solid #d8cebb;color:var(--ink);width:min(39%,365px);padding:13px 18px;border-radius:28px;margin:0}
+#query::placeholder{color:#696761}
+.tabs{justify-content:flex-start;overflow:auto;gap:8px;margin:20px 0 24px;scrollbar-width:none}
+.tabs button{color:var(--ink);background:transparent;border:1px solid #cfc4b2;white-space:nowrap;padding:9px 18px;font-size:15px}
+.tabs [aria-pressed=true]{background:var(--ink);color:var(--gold);border-color:var(--ink)}
+#cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+#cards .tile{display:block;min-height:0;background:var(--ink);border:0;padding:0;content-visibility:visible;border-radius:34px 10px;box-shadow:0 4px 14px #25211c12;color:var(--paper)}
+.tile img{width:100%;height:auto;aspect-ratio:500/310;object-fit:cover;transition:transform .3s}
+.photo{overflow:hidden;display:block}
+@media(hover:hover){.tile:hover img{transform:scale(1.05)}}
+.tile strong{display:block;color:var(--gold);text-shadow:none;font:normal clamp(21px,2vw,27px)/1.18 Georgia;overflow-wrap:anywhere}
+.foot{padding:18px 20px 21px}
+.tile .desc{display:block;font-size:14px;color:#fff9ed;margin-top:7px}
+.book{display:grid;place-items:center;background:var(--gold);width:38px;height:38px;border-radius:9px;flex-shrink:0}
+#empty{color:var(--ink)}header a,nav button,footer button,footer select{background:#373d4a;border-color:#686a70;color:var(--paper)}#next{background:var(--gold)}main p,main small{color:#eddbbb}
+@media(max-width:760px){#cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.lead{width:100%;grid-template-columns:1fr;position:relative;isolation:isolate}.hero img{position:absolute;inset:0;height:100%;z-index:-2;border-radius:0}.lead:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#20232eef,#23273496 60%,#292d3722);z-index:-1}.intro{padding:32px 5%}.brand{font-size:12px}h1{margin:17px 0 20px;font-size:41px}.tools{align-items:stretch;flex-direction:column}#query{width:100%}section{padding-top:24px}.tabs{margin:14px 0 18px}.tabs button{font-size:14px;padding:8px 14px}.foot{padding:13px 12px 16px;align-items:start}.tile strong{font-size:19px}.book{display:none}.tile .desc{font-size:13px}#cards .tile{border-radius:22px 7px}.tile img{aspect-ratio:1.35}}
+</style>
+<div id="home"><div class="hero"><div class="lead"><div class="intro"><div class="brand">SUN WORLD BA NA HILLS</div><h1>Hương vị<br><i>Bà Nà Hills</i></h1><button id="jump">Khám phá thực đơn</button></div><img src="venue-24.webp" alt="Làng Pháp Bà Nà Hills lúc hoàng hôn"></div></div>
+<section id="browse"><div class="tools"><h2>Chọn nhà hàng</h2><input type="search" id="query" aria-label="Tìm nhà hàng" placeholder="Tìm nhà hàng / Search restaurants"></div><div class="tabs" id="tabs"></div><div id="cards"></div><p id="empty" hidden>Không tìm thấy nhà hàng</p></section></div>
+<header><a href="#home">Nhà hàng</a><b id="title"></b><nav><button id="zoom" aria-label="Phóng to hoặc thu nhỏ">2×</button></nav></header>
+<main><div id="frame"><img id="page" draggable="false" alt="Bìa"><div id="err" hidden>Không tải được ảnh. Vui lòng tải lại trang.</div></div><p>Vuốt để lật trang · Chạm hai lần để phóng to<br><small>Swipe to turn pages · Double-tap to zoom</small></p></main>
+<footer><button id="prev" aria-label="Trang trước">‹</button><select id="toc" aria-label="Mục lục"></select><output id="count" aria-live="polite"></output><button id="next" aria-label="Trang sau">›</button></footer>
+<script>
+let $=id=>document.getElementById(id),frame=$('frame'),pic=$('page'),toc=$('toc');
+const menus=[["Hầm Rượu Debay",[["menu-0-0.webp","Mặt trước",0.6670454545454545],["menu-0-1.webp","Mặt sau",0.6670454545454545],["menu-0-2.webp","Debay",1.5004262574595055]],"venue-0.webp"],["Eric Kayser",[["menu-1-0.webp","Trang 1",1.7777777777777777],["menu-1-1.webp","Trang 2",1.7777777777777777],["menu-1-2.webp","Trang 3",1.7777777777777777],["menu-1-3.webp","Trang 4",1.7777777777777777],["menu-1-4.webp","Trang 5",1.7777777777777777],["menu-1-5.webp","Trang 6",1.7777777777777777],["menu-1-6.webp","Trang 7",1.7777777777777777],["menu-1-7.webp","Trang 8",1.7777777777777777]],"venue-1.webp"],["Bulgogi",[["menu-2-0.webp","Trang 1",1],["menu-2-1.webp","Trang 2",1],["menu-2-2.webp","Trang 3",1],["menu-2-3.webp","Trang 4",1],["menu-2-4.webp","Trang 5",1],["menu-2-5.webp","Trang 6",1],["menu-2-6.webp","Trang 7",1],["menu-2-7.webp","Trang 8",1],["menu-2-8.webp","Trang 9",1],["menu-2-9.webp","Trang 10",1],["menu-2-10.webp","Trang 11",1],["menu-2-11.webp","Trang 12",1]],"venue-2.webp"],["Beer Plaza · Buffet",[["menu-3-0.webp","Combo đêm",1.4991482112436116]],"venue-3.webp"],["Beer Plaza · À la carte",[["menu-4-0.webp","À la carte · 1",1.4991482112436116],["menu-4-1.webp","À la carte · 2",1.4991482112436116],["menu-4-2.webp","Combo · 1",1.4991482112436116],["menu-4-3.webp","Combo · 2",1.4991482112436116]],"venue-4.webp"],["Bốn Mùa",[["menu-5-0.webp","Trang 1",1.900647948164147]],"venue-5.webp"],["Bharata",[["menu-6-0.webp","Trang 1",1.900647948164147]],"venue-6.webp"],["Rosa Sushi",[["menu-7-0.webp","Trang 1",1.4991482112436116],["menu-7-1.webp","Trang 2",1.5004262574595055]],"venue-7.webp"],["Rosa Sky",[["menu-8-0.webp","Trang 1",1.3496932515337423]],"venue-8.webp"],["Kavkaz",[["menu-9-0.webp","Trang 1",1.5004262574595055],["menu-9-1.webp","Trang 2",1.5004262574595055]],"venue-9.webp"],["Kavkaz · Русский",[["menu-10-0.webp","250 ml",1.5004262574595055],["menu-10-1.webp","500 ml",1.5004262574595055]],"venue-10.webp"],["1901",[["menu-11-0.webp","Trang 1",1.5004262574595055],["menu-11-1.webp","Trang 2",1.5004262574595055],["menu-11-2.webp","Trang 3",1.5004262574595055],["menu-11-3.webp","Trang 4",1.5004262574595055]],"venue-11.webp"],["Hội An",[["menu-12-0.webp","Ba Na Cake",0.5789772727272727],["menu-12-1.webp","Bánh dân gian",1.3869188337273444],["menu-12-2.webp","Trái cây",1.3869188337273444]],"venue-12.webp"],["Coffee Express",[["menu-13-0.webp","Trang 1",0.5]],"venue-13.webp"],["Trú Vũ Đài",[["menu-14-0.webp","Trang 1",1.4991482112436116]],"venue-14.webp"],["Lễ Hội",[["menu-15-0.webp","Trang 1",1.285609934258583],["menu-15-1.webp","Trang 2",1.285609934258583],["menu-15-2.webp","Trang 3",1.4991482112436116],["menu-15-3.webp","Trang 4",1.4991482112436116]],"venue-15.webp"],["Bachus",[["menu-16-0.webp","Trang 1",1.990950226244344],["menu-16-1.webp","Trang 2",1.1362169141381537]],"venue-16.webp"],["Le Petrin",[["menu-17-0.webp","Trang 1",1.5004262574595055],["menu-17-1.webp","Trang 2",1.5]],"venue-17.webp"],["Gubly’s Cafe · B1",[["menu-18-0.webp","Trang 1",1.5004262574595055]],"venue-18.webp"],["Pop Mart",[["menu-19-0.webp","Trang 1",1.5004262574595055]],"venue-19.webp"],["Sunbuns",[["menu-20-0.webp","Trang 1",1.5004262574595055]],"venue-20.webp"],["B05 · BBQ Zone",[["menu-21-0.webp","Bìa",1],["menu-21-1.webp","Trang 2",1],["menu-21-2.webp","Trang 3",1],["menu-21-3.webp","Trang 4",1],["menu-21-4.webp","Trang 5",1],["menu-21-5.webp","Trang 6",1],["menu-21-6.webp","Trang 7",1],["menu-21-7.webp","Trang 8",1],["menu-21-8.webp","Trang 9",1],["menu-21-9.webp","Trang 10",1],["menu-21-10.webp","Trang 11",1],["menu-21-11.webp","Trang 12",1]],"venue-21.webp"],["Brasserie",[["menu-22-0.webp","Thực đơn · 1",1],["menu-22-1.webp","Thực đơn · 2",1],["menu-22-2.webp","Thực đơn · 3",1],["menu-22-3.webp","Thực đơn · 4",1],["menu-22-4.webp","Thực đơn · 5",1],["menu-22-5.webp","Thực đơn · 6",1],["menu-22-6.webp","Thực đơn · 7",1],["menu-22-7.webp","Thực đơn · 8",1],["menu-22-8.webp","Thực đơn · 9",1],["menu-22-9.webp","Thực đơn · 10",1],["menu-22-10.webp","Thực đơn · 11",1],["menu-22-11.webp","Thực đơn · 12",1],["menu-22-12.webp","Thực đơn · 13",1],["menu-22-13.webp","Thực đơn · 14",1],["menu-22-14.webp","Thực đơn · 15",1],["menu-22-15.webp","Thực đơn · 16",1],["menu-22-16.webp","Thực đơn · 17",1],["menu-22-17.webp","Thực đơn · 18",1],["menu-22-18.webp","Thực đơn · 19",1],["menu-22-19.webp","Thực đơn · 20",1],["menu-22-20.webp","Thực đơn · 21",1],["menu-22-21.webp","Thực đơn · 22",1],["menu-22-22.webp","Thực đơn · 23",1],["menu-22-23.webp","Thực đơn · 24",1],["menu-22-24.webp","Thực đơn · 25",1],["menu-22-25.webp","Thực đơn · 26",1],["menu-22-26.webp","Thực đơn · 27",1],["menu-22-27.webp","Thực đơn · 28",1],["menu-22-28.webp","Thực đơn · 29",1]],"venue-22.webp"],["Gà Rán · Fried Chicken",[["menu-23-0.webp","Menu · Mặt trước",1.4991482112436116],["menu-23-1.webp","Menu · Mặt sau",1.4991482112436116],["menu-23-2.webp","Combo Spaghetti",1.5004262574595055],["menu-23-3.webp","Combo · Mặt sau",1.4991482112436116]],"venue-23.webp"]];
+let names=[],pages=[];
+const url=n=>pages[n][0];
+let i=-1,z=1,x=0,y=0,start,last=0;
+function move(){const clamp=(v,l)=>Math.max(-l/2,Math.min(l/2,v));x=clamp(x,frame.clientWidth*(z-1));y=clamp(y,frame.clientHeight*(z-1));pic.style.transform='translate('+x+'px,'+y+'px) scale('+z+')';$('zoom').textContent=z===1?'2×':'1×'}
+const cache=new Map();
+let version=0,requested=-1;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function prepare(n){
+  if(!pages[n])return;
+  if(cache.has(n))return cache.get(n);
+  let image=new Image();image.draggable=false;image.alt=names[n];image.decoding='async';image.src=url(n);
+  const item={image,ready:image.decode?image.decode().then(()=>true,()=>!!image.naturalWidth):Promise.resolve(true)};
+  cache.set(n,item);return item
+}
+const sheet=document.createElement('canvas');
+sheet.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none';
+sheet.hidden=true;sheet.setAttribute('aria-hidden','true');frame.append(sheet);
+const ctx=sheet.getContext('2d',{alpha:false});
+let job=0,dragFrame=0,progress=0,side=1,corner=1,busy=false;
+function halt(){
+ cancelAnimationFrame(job);cancelAnimationFrame(dragFrame);dragFrame=0;
+ sheet.hidden=true;progress=0;busy=false;start=null
+}
+function surface(){
+ const scale=Math.min(devicePixelRatio||1,2,1280/Math.max(frame.clientWidth,frame.clientHeight,1));
+ const w=Math.max(1,Math.round(frame.clientWidth*scale)),h=Math.max(1,Math.round(frame.clientHeight*scale));
+ if(sheet.width!==w)sheet.width=w;if(sheet.height!==h)sheet.height=h;
+}
+function paint(p,dir,next,edge){
+ const w=sheet.width,h=sheet.height,c=ctx,L=3*(w+h),lift=Math.sin(Math.PI*p);
+ const theta=edge*Math.min(.31,.29*w/h)*lift;
+ const cx=w*(1-p),cy=h/2,span=w*(.025+.115*lift);
+ function picture(im){c.save();if(dir<0){c.translate(w,0);c.scale(-1,1)}c.drawImage(im,0,0,w,h);c.restore()}
+ function shade(a,b,stops){const g=c.createLinearGradient(a,0,b,0);for(const [t,v] of stops)g.addColorStop(t,v);c.fillStyle=g;c.fillRect(a,-L,b-a,2*L)}
+ c.save();if(dir<0){c.translate(w,0);c.scale(-1,1)}
+ c.fillStyle='#292d37';c.fillRect(0,0,w,h);picture(next);
+ c.translate(cx,cy);c.rotate(theta);
+ function front(){c.rotate(-theta);c.translate(-cx,-cy);picture(pic)}
+ c.save();c.beginPath();c.rect(-L,-L,L,2*L);c.clip();front();c.restore();
+ c.globalAlpha=Math.min(1,lift*5);
+ shade(0,span*1.6,[[0,'#09070488'],[.32,'#100a063c'],[1,'#140f0600']]);
+ c.globalAlpha=1;
+ // Reflect the lifted portion and compress narrow strips around the curl.
+ c.save();c.scale(-1,1);c.beginPath();c.rect(0,-L,L,2*L);c.clip();
+ const r=Math.min(span*.55,w*p*.25),bend=r*.55;
+ c.save();c.translate(-bend,0);c.rotate(-theta);c.translate(-cx,-cy);
+ c.shadowColor='rgba(15,8,3,'+Math.min(.42,lift*1.7)+')';c.shadowBlur=w*.027;c.shadowOffsetX=-dir*w*.009;c.fillStyle='#f5eada';c.fillRect(0,0,w,h);c.restore();
+ function backLayer(){
+   c.rotate(-theta);c.translate(-cx,-cy);
+   c.fillStyle='#f5eada';c.fillRect(0,0,w,h);
+   c.globalAlpha=.13;picture(pic)
+ }
+ c.save();c.beginPath();c.rect(r,-L,L,2*L);c.clip();c.translate(-bend,0);backLayer();c.restore();
+ if(r>0.3)for(let k=0;k<9;k++){
+    let a=r*k/9,b=r*(k+1)/9;
+    const warp=v=>v+bend*(1-(1-v/r)**3);
+    c.save();c.beginPath();c.rect(a,-L,b-a+.7,2*L);c.clip();
+    const s=(b-a)/(warp(b)-warp(a));c.translate(a-warp(a)*s,0);c.scale(s,1);backLayer();c.restore()
+ }
+ c.save();c.translate(-bend,0);c.rotate(-theta);c.translate(-cx,-cy);
+ c.lineWidth=Math.max(1,w/780);c.strokeStyle='#73563550';c.strokeRect(0,0,w,h);c.restore();
+ c.save();c.translate(-bend,0);c.rotate(-theta);c.beginPath();c.rect(-cx,-cy,w,h);c.clip();c.rotate(theta);c.translate(bend,0);
+ shade(0,span*1.85,[[0,'#50371f88'],[.09,'#a1866340'],[.29,'#ffffff9e'],[.6,'#fffefa10'],[1,'#553b1c00']]);
+ c.restore();c.restore();c.restore();sheet.hidden=false
+}
+function clearPage(){version++;halt();cache.clear();requested=-1;i=-1;last=0;z=1;pic.removeAttribute('src')}
+function finish(n,image){
+ halt();i=requested=n;z=1;x=y=last=0;toc.value=n;
+ frame.style.setProperty('--ratio',pages[i][2]);
+ if(pic!==image){pic.removeAttribute('id');image.id='page';pic.replaceWith(image);pic=image}
+ move();$('count').textContent=(i+1)+' / '+names.length;$('prev').disabled=!i;$('next').disabled=i===names.length-1;
+ for(const k of cache.keys())if(Math.abs(k-i)>1)cache.delete(k);
+ prepare(i+1);prepare(i-1)
+}
+function settle(to,dir,image,done){
+ busy=true;const from=progress,t0=performance.now(),duration=to?Math.max(180,565*(1-from)):240;
+ function tick(t){
+  let u=Math.max(0,Math.min(1,(t-t0)/duration));
+  if(u>=1){done();return}
+  let mix=from===0?u*u*(3-2*u):1-(1-u)**3;
+  progress=from+(to-from)*mix;paint(progress,dir,image,corner);job=requestAnimationFrame(tick)
+ }
+ job=requestAnimationFrame(tick)
+}
+function show(n,swipe=false){
+ if(!pages[n]||busy||start)return;
+ const token=++version,dir=Math.sign(n-i);busy=true;requested=n;
+ if(!swipe){progress=0;corner=1}
+ $('err').hidden=true;toc.value=n;
+ const {image,ready}=prepare(n);
+ ready.then(ok=>{
+  if(token!==version)return;
+  if(!ok){halt();cache.delete(n);requested=i;toc.value=i;$('err').hidden=false;return}
+  if(i<0||!dir||reduced||!ctx){finish(n,image);return}
+  z=1;x=y=0;move();surface();settle(1,dir,image,()=>finish(n,image))
+ })
+}
+function zoom(e){if(busy||start||i<0)return;z=z===1?2:1;let r=frame.getBoundingClientRect();x=e?r.left+r.width/2-e.clientX:0;y=e?r.top+r.height/2-e.clientY:0;move()}
+$('zoom').onclick=()=>zoom();$('prev').onclick=()=>show(i-1);$('next').onclick=()=>show(i+1);toc.onchange=()=>{if(busy)toc.value=requested;else show(+toc.value)};
+frame.onpointerdown=e=>{
+ if(!e.isPrimary||busy||i<0)return;frame.setPointerCapture(e.pointerId);
+ const r=frame.getBoundingClientRect();corner=e.clientY<r.top+r.height*.5?-1:1;
+ start=[e.clientX,e.clientY,x,y,performance.now()];if(z===1&&!reduced)surface()
+};
+frame.onpointermove=e=>{
+ if(!start||!e.isPrimary||busy)return;
+ let dx=e.clientX-start[0],dy=e.clientY-start[1];
+ if(z>1){x=start[2]+dx;y=start[3]+dy;move();return}
+ if(reduced||!ctx)return;
+ side=-Math.sign(dx);let item=cache.get(i+side);
+ if(!side||Math.abs(dx)<5||Math.abs(dx)<Math.abs(dy)*.65||!item?.image.naturalWidth){progress=0;sheet.hidden=true;return}
+ progress=Math.min(.97,Math.abs(dx)/frame.clientWidth*.94);
+ if(!dragFrame)dragFrame=requestAnimationFrame(()=>{dragFrame=0;if(progress&&start)paint(progress,side,cache.get(i+side).image,corner)})
+};
+function cancelTurn(){cancelAnimationFrame(dragFrame);dragFrame=0;start=null;
+ if(progress&&!sheet.hidden)settle(0,side,cache.get(i+side).image,halt);else halt()}
+frame.onpointercancel=()=>{if(start&&!busy)cancelTurn()};
+frame.onpointerup=e=>{
+ if(!start||!e.isPrimary||busy)return;
+ let dx=e.clientX-start[0],dy=e.clientY-start[1],time=performance.now()-start[4],dir=-Math.sign(dx);
+ cancelAnimationFrame(dragFrame);dragFrame=0;start=null;
+ if(z===1&&pages[i+dir]&&Math.abs(dx)>Math.abs(dy)*.7&&(Math.abs(dx)>frame.clientWidth*.29||(Math.abs(dx)>28&&Math.abs(dx)/Math.max(1,time)>.42))){show(i+dir,true);return}
+ if(Math.hypot(dx,dy)<10){halt();let now=Date.now();if(now-last<330){zoom(e);last=0}else last=now}
+ else cancelTurn()
+};
+onresize=move;document.onkeydown=e=>{if(!homePanel.hidden||start)return;if(e.target===toc)return;if(e.key==='ArrowRight')show(requested+1);if(e.key==='ArrowLeft')show(requested-1);if(e.key==='Escape'&&z>1)zoom()};
+const homePanel=$('home');
+const venues=menus.map(([name,files],index)=>[name,'#menu-'+index]);
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replaceAll('đ','d');
+
+const types=['Tất cả','Buffet','Gọi món','Đồ uống','Bánh & ăn nhẹ'];
+const groups=['3','34','2','1','2','1','1','2','3','2','2','23','34','3','3','23','3','34','234','24','4','2','2','24'];
+let active=0;
+$('jump').onclick=()=>$('browse').scrollIntoView({block:'start'});
+types.forEach((t,k)=>{let b=document.createElement('button');b.textContent=t;b.setAttribute('aria-pressed',k===0);b.onclick=()=>{active=k;Array.from($('tabs').children).forEach((el,j)=>el.setAttribute('aria-pressed',j===k));list()};$('tabs').append(b)});
+function list(){
+const cards=$('cards');cards.replaceChildren();
+venues.forEach(([name,href],idx)=>{
+if((active&&!groups[idx].includes(String(active)))||!norm(name).includes(norm($('query').value.trim())))return;
+const el=document.createElement('a');el.className='tile';el.href=href;
+el.innerHTML='<div class="photo"><img loading="lazy" decoding="async" alt="" src="venue-'+idx+'.webp"></div><div class="foot"><div><strong></strong><span class="desc">Xem menu · View menu</span></div><div class="book"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#292d37" stroke-width="1.6" stroke-linejoin="round"><path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20"/></svg></div></div>';
+el.querySelector('strong').textContent=name;cards.append(el)});
+$('empty').hidden=!!cards.childElementCount}
+function route(){clearPage();const item=menus[venues.findIndex(v=>v[1]&&v[1]===location.hash)];homePanel.hidden=!!item;for(const el of document.querySelectorAll('header,main,footer'))el.hidden=!homePanel.hidden;
+if(item){$("count").textContent="1 / "+item[1].length;$('title').textContent=item[0];pages=item[1];names=pages.map(p=>p[1]);toc.replaceChildren();names.forEach((s,i)=>toc.add(new Option(s,i)));i=-1;show(0);document.querySelector('header a').focus()}}
+$('query').oninput=list;window.onhashchange=route;list();route();
+</script></html>
